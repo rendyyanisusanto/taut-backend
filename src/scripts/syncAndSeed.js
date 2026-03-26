@@ -4,7 +4,8 @@ const { sequelize, Theme } = require('../models');
 async function syncAndSeed() {
   try {
     console.log('Synchronizing Database...');
-    await sequelize.sync({ force: true }); // Careful: force true drops existing tables
+    const isProduction = process.env.NODE_ENV === 'production';
+    await sequelize.sync({ force: !isProduction, alter: isProduction }); 
     console.log('Database synced successfully!');
 
     console.log('Seeding Default Themes...');
